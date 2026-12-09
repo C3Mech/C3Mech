@@ -27,7 +27,7 @@ the C3Mech publication and its corrigendum:
 - S. Girhe, F. Loffredo, R. Langer, H. Pitsch (2026).
   [Ammonia combustion kinetic model optimization using elementary rate
   coefficient and global combustion data](https://doi.org/10.26434/chemrxiv.15011965/v1).
-  *ChemRxiv preprint*. *Combustion and Flame*, under review.
+  *ChemRxiv preprint*. Under review at *Combustion and Flame*.
 - L. Pratali Maffei et al. (2025).
   [Modeling combustion chemistry using C3MechV4.0: An extension to mixtures of
   hydrogen, ammonia, alkanes, and cycloalkanes](https://doi.org/10.1016/j.jaecs.2025.100385).

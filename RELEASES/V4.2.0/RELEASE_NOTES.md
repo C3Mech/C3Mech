@@ -9,7 +9,7 @@ improves agreement with combustion measurements across a broad range of
 conditions, while maintaining close overall agreement with the available
 direct rate determinations.
 
-> **Preliminary release:** The model remains under review.
+> **Preliminary release:** The ammonia paper is under review at *Combustion and Flame*.
 
 When using the ammonia chemistry, cite the following work alongside the
 C3Mech publication and its corrigendum:
@@ -17,5 +17,4 @@ C3Mech publication and its corrigendum:
 S. Girhe, F. Loffredo, R. Langer, H. Pitsch (2026).
 Ammonia combustion kinetic model optimization using elementary rate
 coefficient and global combustion data. *ChemRxiv preprint*.
-*Combustion and Flame*, under review.
 DOI: [10.26434/chemrxiv.15011965/v1](https://doi.org/10.26434/chemrxiv.15011965/v1).
