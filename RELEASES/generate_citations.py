@@ -1,6 +1,7 @@
 """Generate the public citation files from the compiler publication catalogue."""
 import argparse
 from pathlib import Path
+import re
 import sys
 
 import yaml
@@ -19,7 +20,7 @@ def publication_details(paper, markdown=False, include_review=True):
         volume = paper.volume if not paper.issue else f'{paper.volume}({paper.issue})'
         pages = paper.article_number or f'{paper.start_page}–{paper.end_page}'
         return f'{italic(paper.journal)}, {volume}, {pages}.'
-    details = italic(paper.preprint_server + ' preprint') + '.' if paper.preprint_server else 'Unpublished manuscript.'
+    details = italic(paper.preprint_server) + ' preprint.' if paper.preprint_server else 'Unpublished manuscript.'
     if paper.review_journal and include_review:
         details += ' Under review at ' + italic(paper.review_journal) + '.'
     return details
@@ -30,8 +31,12 @@ def short_reference(paper):
     authors = abbreviated_name(author) + (' et al.' if len(paper.authors) > 1 else '')
     year = f' ({paper.year})' if paper.year else ''
     title = paper.cff_title or paper.title
+    if paper.role == 'corrigendum':
+        # The preceding reference already identifies the article being corrected.
+        title = re.sub(r'(?<=”) \[[^\[\]]+\]$', '', title)
     link = 'https://doi.org/' + paper.doi if paper.doi else paper.url
     if link:
+        title = title.replace('[', r'\[').replace(']', r'\]')
         title = f'[{title}]({link})'
     return f'- {authors}{year}. {title}. {publication_details(paper, markdown=True)}'
 
@@ -42,17 +47,29 @@ def abbreviated_name(author):
 
 
 def bibtex(paper):
-    # Protect title case and multiword surnames in conventional BibTeX styles.
     authors = ' and\n             '.join(
         f'{author.family_names}, {author.given_names}' for author in paper.authors)
-    fields = {'author': authors, 'title': '{' + (paper.cff_title or paper.title) + '}',
-              'year': paper.year}
-    if paper.publication_type == 'article':
+    # Protect the model name and a journal abbreviation embedded in a title.
+    # The bibliography style controls capitalization of the surrounding prose.
+    title = re.sub(r'\bC3Mech(?:V\d+(?:\.\d+)*)?\b', r'{\g<0>}', paper.cff_title or paper.title)
+    if paper.role == 'corrigendum':
+        title = re.sub(r'\[([^][\d]+?) (?=\d)', r'[{\1} ', title)
+    fields = {'author': authors, 'title': title, 'year': paper.year}
+    entry_type = paper.publication_type
+    if entry_type == 'article':
         fields.update(journal=paper.journal, volume=paper.volume, number=paper.issue,
                       pages=paper.article_number or f'{paper.start_page}--{paper.end_page}')
+    elif paper.preprint_server:
+        entry_type = 'misc'
+        fields['howpublished'] = paper.preprint_server + ' preprint'
+        if paper.review_journal:
+            fields['note'] = 'Under review at ' + paper.review_journal
     else:
-        fields['note'] = publication_details(paper)
-    fields.update(doi=paper.doi, url='https://doi.org/' + paper.doi if paper.doi else paper.url)
+        fields['note'] = publication_details(paper).rstrip('.')
+    if paper.doi:
+        fields['doi'] = paper.doi
+    elif paper.url:
+        fields['url'] = paper.url
     # Ampersands and percent signs in prose need escaping in TeX.
     lines = []
     for key, value in fields.items():
@@ -61,7 +78,7 @@ def bibtex(paper):
             if key not in ('doi', 'url'):
                 value = value.replace('&', r'\&').replace('%', r'\%')
             lines.append(f'  {key} = {{{value}}}')
-    return '@' + paper.publication_type + '{' + paper.identifier + ',\n' + ',\n'.join(lines) + '\n}'
+    return '@' + entry_type + '{' + paper.identifier + ',\n' + ',\n'.join(lines) + '\n}'
 
 
 def replace_block(text, block, label='CITATIONS'):
@@ -78,18 +95,20 @@ def citation_files():
     release = ROOT / 'RELEASES' / ('V' + version)
     candidate = yaml.safe_load((release / 'release.yaml').read_text())['release_candidate']
     release_version = f'{version}-rc.{candidate}' if candidate else version
-    papers = config.header_citations
-    readme = ROOT / 'README.md'
-    bibliography = '\n\n'.join('```bibtex\n' + bibtex(p) + '\n```' for p in papers)
+    # Present model-family credits before the papers specific to this update.
+    # The catalogue already orders the family publication before its corrigenda.
+    papers = sorted(config.header_citations, key=lambda paper: paper.role == 'minor_version_publication')
+    entries = [bibtex(paper) for paper in papers]
+    inline_bibtex = ('<details>\n<summary>BibTeX</summary>\n\n```bibtex\n'
+                     + '\n\n'.join(entries) + '\n```\n\n</details>')
+    references = '\n'.join(short_reference(paper) for paper in papers)
     files = {
-        readme: replace_block(readme.read_text(encoding='utf-8'),
-                              '\n'.join(short_reference(p) for p in papers)),
-        ROOT / 'CITATIONS.md': '# Citing C3Mech\n\n'
-            'Copy the BibTeX entries for the publications you use.\n\n'
-            + bibliography + '\n',
         ROOT / 'CITATION.cff': render_citation_cff(config, release_version),
         release / 'c3mech.yaml': CURRENT_CONFIGURATION_PATH.read_text(encoding='utf-8'),
     }
+    for readme in (ROOT / 'README.md', ROOT / 'RELEASES/DISTRIBUTION_README.md'):
+        files[readme] = replace_block(readme.read_text(encoding='utf-8'),
+                                      references + '\n\n' + inline_bibtex)
     # The release notes describe the publications specific to this update.
     notes = release / 'RELEASE_NOTES.md'
     entries = []

@@ -24,14 +24,17 @@ python RELEASES/generate_citations.py
 python RELEASES/generate_citations.py --check
 ```
 
-Commit the catalogue and generated files together. The command updates the
-marked references in the root README and current release notes, the full
-BibTeX entries in `CITATIONS.md`, GitHub's `CITATION.cff`, and the current
-release's configuration snapshot. It uses `release_candidate` in the
-version's `release.yaml` for the candidate suffix. When preparing a new
-version, keep the generated citation and release notice markers in its release notes, review
-the surrounding release text and use the reviewed notes for the GitHub
-release description. Packaging checks that the generated files are current.
+The generator writes the same references and collapsible BibTeX section into
+the repository and download READMEs. Both list the model-family publication
+first, followed by its corrigenda and then the papers for the current update.
+It also generates GitHub's `CITATION.cff`, the citation and review notice in
+the current release notes, and the release configuration snapshot. The
+candidate suffix comes from `release_candidate` in the version's `release.yaml`.
+
+Commit the catalogue and generated files together. When preparing a new version,
+keep the generated section markers in the README templates and release notes.
+Review the surrounding text and use the reviewed notes for the GitHub release
+description. Packaging checks that the generated files are current.
 
 ## Compile all model combinations
 

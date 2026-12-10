@@ -91,7 +91,6 @@ def main():
         (release_dir / 'USAGE_TERMS.md', 'USAGE_TERMS.md'),
         ('LICENSE', 'LICENSE'),
         ('CITATION.cff', 'CITATION.cff'),
-        ('CITATIONS.md', 'CITATIONS.md'),
         ('SPECIES_DICTIONARY/species_dict.csv', 'SPECIES_DICTIONARY/species_dict.csv'),
     ]:
         destination = package / destination

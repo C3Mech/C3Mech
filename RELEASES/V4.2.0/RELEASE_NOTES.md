@@ -20,6 +20,6 @@ C3Mech publication and its corrigendum:
 
 <!-- BEGIN GENERATED CITATIONS -->
 
-S. Girhe, F. Loffredo, R. Langer, H. Pitsch (2026). Ammonia combustion kinetic model optimization using elementary rate coefficient and global combustion data. *ChemRxiv preprint*. DOI: [10.26434/chemrxiv.15011965/v1](https://doi.org/10.26434/chemrxiv.15011965/v1).
+S. Girhe, F. Loffredo, R. Langer, H. Pitsch (2026). Ammonia combustion kinetic model optimization using elementary rate coefficient and global combustion data. *ChemRxiv* preprint. DOI: [10.26434/chemrxiv.15011965/v1](https://doi.org/10.26434/chemrxiv.15011965/v1).
 
 <!-- END GENERATED CITATIONS -->
