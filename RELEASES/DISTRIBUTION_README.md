@@ -65,8 +65,7 @@ The CSV in the same directory contains the corresponding source definitions.
 and file checksums.
 
 Read [RELEASE_NOTES.md](RELEASE_NOTES.md) for the model changes and citation
-requirements. The ammonia [preprint is available on ChemRxiv](https://doi.org/10.26434/chemrxiv.15011965/v1)
-and has been submitted to *Combustion and Flame*.
+requirements. [Copy the BibTeX entries](CITATIONS.md).
 The model files use the [CC BY 4.0 license](LICENSE); see
 [USAGE_TERMS.md](USAGE_TERMS.md) and [CITATION.cff](CITATION.cff).
 

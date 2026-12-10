@@ -325,6 +325,8 @@ class C3MechPublication:
   end_page: Optional[str]
   doi: Optional[str]
   url: Optional[str]
+  preprint_server: Optional[str] = None
+  review_journal: Optional[str] = None
 
 
 @dataclass(frozen=True)
@@ -376,6 +378,8 @@ class C3MechCitation:
   end_page: Optional[str]
   doi: Optional[str]
   url: Optional[str]
+  preprint_server: Optional[str] = None
+  review_journal: Optional[str] = None
 
 
 @dataclass(frozen=True)
@@ -459,7 +463,7 @@ _ARTICLE_CITATION_FIELDS_V4 = _ARTICLE_CITATION_FIELDS | {
     "issue", "start_page", "end_page"
 }
 _UNPUBLISHED_CITATION_FIELDS = {"type", "authors", "title"}
-_UNPUBLISHED_ARCHIVE_FIELDS = {"year", "doi", "url"}
+_UNPUBLISHED_ARCHIVE_FIELDS = {"year", "doi", "url", "preprint_server", "review_journal"}
 _CITATION_AUTHOR_FIELDS = {"given_names", "family_names", "citation_name"}
 _CITATION_CATALOG_FIELDS = {
     "cff_title", "major_versions", "minor_versions", "publications"
@@ -832,7 +836,11 @@ def _load_publications(data, schema_version):
           start_page=None,
           end_page=None,
           doi=doi,
-          url=url)
+          url=url,
+          preprint_server=(_configuration_string(publication["preprint_server"],
+              location + ".preprint_server") if "preprint_server" in publication else None),
+          review_journal=(_configuration_string(publication["review_journal"],
+              location + ".review_journal") if "review_journal" in publication else None))
       continue
     year = publication["year"]
     if isinstance(year, bool) or not isinstance(year, int) or year < 1:
@@ -1013,7 +1021,9 @@ def _selected_citations(model, major_versions, minor_versions, publications):
           start_page=publication.start_page,
           end_page=publication.end_page,
           doi=publication.doi,
-          url=publication.url))
+          url=publication.url,
+          preprint_server=publication.preprint_server,
+          review_journal=publication.review_journal))
   return tuple(citations)
 
 

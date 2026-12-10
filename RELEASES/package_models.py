@@ -4,6 +4,8 @@ import hashlib
 import json
 from pathlib import Path
 import shutil
+import subprocess
+import sys
 import zipfile
 
 import yaml
@@ -64,12 +66,15 @@ def main():
     if not pdf.is_file():
         parser.error('--species-pdf must name an existing PDF')
     inventory = json.loads((models / 'MODEL_MANIFEST.json').read_text())
-    configuration = yaml.safe_load((ROOT / 'RELEASES/V4.2.0/c3mech.yaml').read_text())
-    release = yaml.safe_load((ROOT / 'RELEASES/V4.2.0/release.yaml').read_text())
+    configuration = yaml.safe_load((ROOT / 'COMPILER/c3mech.yaml').read_text())
     version = configuration['model']['version']
+    release_dir = Path('RELEASES') / ('V' + version)
+    release = yaml.safe_load((ROOT / release_dir / 'release.yaml').read_text())
     if inventory['model_version'] != version:
         parser.error('Generated models and release metadata use different versions')
     full_model = full_model_record(inventory)
+    subprocess.run([sys.executable, str(ROOT / 'RELEASES/generate_citations.py'), '--check'],
+                   check=True)
     output.mkdir(parents=True, exist_ok=False)
     package = output / inventory['model_name']
     shutil.copytree(models, package, ignore=shutil.ignore_patterns('.gitignore'))
@@ -82,10 +87,11 @@ def main():
                        + body.lstrip('\n'))
     for source, destination in [
         ('RELEASES/DISTRIBUTION_README.md', 'README.md'),
-        ('RELEASES/V4.2.0/RELEASE_NOTES.md', 'RELEASE_NOTES.md'),
-        ('RELEASES/V4.2.0/USAGE_TERMS.md', 'USAGE_TERMS.md'),
+        (release_dir / 'RELEASE_NOTES.md', 'RELEASE_NOTES.md'),
+        (release_dir / 'USAGE_TERMS.md', 'USAGE_TERMS.md'),
         ('LICENSE', 'LICENSE'),
         ('CITATION.cff', 'CITATION.cff'),
+        ('CITATIONS.md', 'CITATIONS.md'),
         ('SPECIES_DICTIONARY/species_dict.csv', 'SPECIES_DICTIONARY/species_dict.csv'),
     ]:
         destination = package / destination

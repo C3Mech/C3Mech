@@ -79,8 +79,23 @@ preferred-citation:
   url: https://www.sciencedirect.com/science/article/pii/S2666352X25000664
   number: '100385'
 references:
+- type: unpublished
+  title: Ammonia combustion kinetic model optimization using elementary rate coefficient and global combustion data
+  authors:
+  - family-names: Girhe
+    given-names: Sanket
+  - family-names: Loffredo
+    given-names: Francesca
+  - family-names: Langer
+    given-names: Raymond
+  - family-names: Pitsch
+    given-names: Heinz
+  year: 2026
+  doi: 10.26434/chemrxiv.15011965/v1
+  url: https://doi.org/10.26434/chemrxiv.15011965/v1
+  notes: ChemRxiv preprint. Under review at Combustion and Flame.
 - type: article
-  title: 'Corrigendum to ‘Modeling combustion chemistry using C3MechV4.0: An extension to mixtures of hydrogen, ammonia, alkanes, and cycloalkanes’ [Applications in Energy and Combustion Science, 2025, 24, 100385]'
+  title: 'Corrigendum to “Modeling Combustion Chemistry using C3MechV4.0: An extension to mixtures of hydrogen, ammonia, alkanes, and cycloalkanes” [Appl. Energy Combust. Sci. 24 (2025) 100385]'
   authors:
   - family-names: Pratali Maffei
     given-names: Luna
@@ -120,18 +135,3 @@ references:
   doi: 10.1016/j.jaecs.2026.100462
   url: https://doi.org/10.1016/j.jaecs.2026.100462
   number: '100462'
-- type: unpublished
-  title: Ammonia combustion kinetic model optimization using elementary rate coefficient and global combustion data
-  authors:
-  - family-names: Girhe
-    given-names: Sanket
-  - family-names: Loffredo
-    given-names: Francesca
-  - family-names: Langer
-    given-names: Raymond
-  - family-names: Pitsch
-    given-names: Heinz
-  year: 2026
-  doi: 10.26434/chemrxiv.15011965/v1
-  url: https://doi.org/10.26434/chemrxiv.15011965/v1
-  notes: ChemRxiv preprint, version 1; submitted to Combustion and Flame.

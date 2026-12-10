@@ -11,6 +11,28 @@ Run these commands from the repository root in the `c3-compiler` environment.
 Create that environment using `COMPILER/environment.yaml`. A separate TeX
 installation must provide `pdflatex` to generate the species PDF.
 
+## Update the citations
+
+Edit the publication records and version selections under `citation` in
+[`COMPILER/c3mech.yaml`](../COMPILER/c3mech.yaml). The major version selects
+GitHub's preferred citation. For a preprint, record the archive in
+`preprint_server` and the journal reviewing it in `review_journal`. When the
+paper is published, update the same record with its journal metadata and DOI.
+
+```sh
+python RELEASES/generate_citations.py
+python RELEASES/generate_citations.py --check
+```
+
+Commit the catalogue and generated files together. The command updates the
+marked references in the root README and current release notes, the full
+BibTeX entries in `CITATIONS.md`, GitHub's `CITATION.cff`, and the current
+release's configuration snapshot. It uses `release_candidate` in the
+version's `release.yaml` for the candidate suffix. When preparing a new
+version, keep the generated citation and release notice markers in its release notes, review
+the surrounding release text and use the reviewed notes for the GitHub
+release description. Packaging checks that the generated files are current.
+
 ## Compile all model combinations
 
 Create a new empty output directory, then compile every supported combination.
@@ -69,6 +91,6 @@ of the complete low- and high-temperature model in the generated collection.
 The other model folders and their catalogue retain the generated filenames.
 Internal scientific checks and publication review are separate steps.
 
-The fixed public candidate is `V4.2.0-rc.3`. The public `main` branch remains
-the stable model until the ammonia paper is accepted and the model is
-finalized. The ammonia [preprint is available on ChemRxiv](https://doi.org/10.26434/chemrxiv.15011965/v1).
+The public `main` branch includes the V4.2.0 release candidate. Its tag is
+`V4.2.0-rc.3`. The final V4.2.0 release follows acceptance of the ammonia
+paper and final model review.

@@ -193,8 +193,8 @@ citation:
     c3mech_v4_corrigendum:
       authors: *c3mech_v4_publication_authors
       year: 2026
-      title: "Corrigendum to \"Modeling combustion chemistry using C3MechV4.0: An extension to mixtures of hydrogen, ammonia, alkanes, and cycloalkanes\" [Applications in Energy and Combustion Science, 2025, 24, 100385]"
-      cff_title: "Corrigendum to ‘Modeling combustion chemistry using C3MechV4.0: An extension to mixtures of hydrogen, ammonia, alkanes, and cycloalkanes’ [Applications in Energy and Combustion Science, 2025, 24, 100385]"
+      title: "Corrigendum to “Modeling Combustion Chemistry using C3MechV4.0: An extension to mixtures of hydrogen, ammonia, alkanes, and cycloalkanes” [Appl. Energy Combust. Sci. 24 (2025) 100385]"
+      cff_title: null
       journal: Applications in Energy and Combustion Science
       volume: "26"
       issue: null
@@ -273,3 +273,5 @@ citation:
       year: 2026
       doi: 10.26434/chemrxiv.15011965/v1
       url: https://doi.org/10.26434/chemrxiv.15011965/v1
+      preprint_server: ChemRxiv
+      review_journal: Combustion and Flame

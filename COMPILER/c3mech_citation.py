@@ -52,10 +52,17 @@ def _publication_data(publication):
       value = getattr(publication, key)
       if value is not None:
         data[key] = value
+    details = []
+    if publication.preprint_server:
+      details.append(publication.preprint_server + " preprint.")
+    if publication.review_journal:
+      details.append("Under review at " + publication.review_journal + ".")
+    if details:
+      data["notes"] = " ".join(details)
   return data
 
 
-def render_citation_cff(configuration):
+def render_citation_cff(configuration, release_version=None):
   """Return complete Citation File Format 1.2.0 text with terminal LF.
 
   The preferred citation is selected explicitly for the model's major
@@ -88,7 +95,7 @@ def render_citation_cff(configuration):
       "cff-version": "1.2.0",
       "message": message,
       "title": configuration.citation.cff_title,
-      "version": configuration.model.version,
+      "version": release_version or configuration.model.version,
       "authors": [
           {
               "family-names": author.family_names,
